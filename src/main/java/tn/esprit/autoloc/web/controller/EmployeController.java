@@ -68,4 +68,27 @@ public class EmployeController {
     public void deleteById(@Parameter(description = "Identifiant de l'employé") @PathVariable Long id) {
         employeService.deleteById(id);
     }
+
+    @PutMapping("/{idEmploye}/desaffecter")
+    @Operation(summary = "Désaffecter un employé de son agence")
+    @ApiResponses({
+            @ApiResponse(responseCode = "200", description = "Employé désaffecté"),
+            @ApiResponse(responseCode = "404", description = "Employé introuvable")
+    })
+    public Employe desaffecterEmploye(
+            @Parameter(description = "Identifiant de l'employé") @PathVariable Long idEmploye) {
+        return employeService.desaffecterEmploye(idEmploye);
+    }
+
+    @PutMapping("/{idEmploye}/affecter/{idAgence}")
+    @Operation(summary = "Affecter un employé à une agence")
+    @ApiResponses({
+            @ApiResponse(responseCode = "200", description = "Employé affecté"),
+            @ApiResponse(responseCode = "404", description = "Employé ou agence introuvable")
+    })
+    public Employe affecterEmploye(
+            @Parameter(description = "Identifiant de l'employé") @PathVariable Long idEmploye,
+            @Parameter(description = "Identifiant de l'agence") @PathVariable Long idAgence) {
+        return employeService.affecterEmploye(idEmploye, idAgence);
+    }
 }

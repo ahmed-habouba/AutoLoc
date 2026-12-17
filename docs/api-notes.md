@@ -21,6 +21,8 @@ All routes below are prefixed by the servlet context path `/api`. Controller map
 | `EmployeController` | `POST /employes` | `IEmployeService.create(employe)` | 201 | 400 |
 | `EmployeController` | `PUT /employes/{id}` | `IEmployeService.update(id, employe)` | 200 | 400, 404 |
 | `EmployeController` | `DELETE /employes/{id}` | `IEmployeService.deleteById(id)` | 204 | 404 |
+| `EmployeController` | `PUT /employes/{idEmploye}/desaffecter` | `IEmployeService.desaffecterEmploye(idEmploye)` | 200 | 404 |
+| `EmployeController` | `PUT /employes/{idEmploye}/affecter/{idAgence}` | `IEmployeService.affecterEmploye(idEmploye, idAgence)` | 200 | 404 |
 | `EquipementController` | `GET /equipements` | `IEquipementService.findAll()` | 200 | — |
 | `EquipementController` | `GET /equipements/{id}` | `IEquipementService.findById(id)` | 200 | 404 |
 | `EquipementController` | `POST /equipements` | `IEquipementService.create(equipement)` | 201 | 400 |
@@ -31,6 +33,9 @@ All routes below are prefixed by the servlet context path `/api`. Controller map
 | `VehiculeController` | `POST /vehicules` | `IVehiculeService.create(vehicule)` | 201 | 400 |
 | `VehiculeController` | `PUT /vehicules/{id}` | `IVehiculeService.update(id, vehicule)` | 200 | 400, 404 |
 | `VehiculeController` | `DELETE /vehicules/{id}` | `IVehiculeService.deleteById(id)` | 204 | 404 |
+| `VehiculeController` | `PUT /vehicules/{idVehicule}/affecter/{idAgence}` | `IVehiculeService.affecterVehicule(idVehicule, idAgence)` | 200 | 404 |
+| `VehiculeController` | `POST /vehicules/{idVehicule}/equipements/{idEquipement}` | `IVehiculeService.affecterEquipement(idVehicule, idEquipement)` | 200 | 404 |
+| `VehiculeController` | `DELETE /vehicules/{idVehicule}/equipements/{idEquipement}` | `IVehiculeService.desaffecterEquipement(idVehicule, idEquipement)` | 200 | 404 |
 | `ReservationController` | `GET /reservations` | `IReservationService.findAll()` | 200 | — |
 | `ReservationController` | `GET /reservations/{id}` | `IReservationService.findById(id)` | 200 | 404 |
 | `ReservationController` | `POST /reservations` | `IReservationService.create(reservation)` | 201 | 400 |
@@ -51,6 +56,12 @@ All routes below are prefixed by the servlet context path `/api`. Controller map
 | `PaiementController` | `POST /paiements` | No handler (read-only resource) | — | 405 |
 
 `ResourceNotFoundException` is translated to HTTP 404 and `IllegalArgumentException` to HTTP 400 by `GlobalExceptionHandler`. POST and DELETE success codes are set with `@ResponseStatus`.
+
+The employee/agency association has dedicated `affecter` and `desaffecter` endpoints because assigning or clearing the owning foreign key is a distinct operation from editing an employee's profile. This also allows the employee to be temporarily unassigned without making the association optional in the create validation.
+
+The vehicle/agency association uses a dedicated `affecter` endpoint to change the owning agency reference without mixing that operation with ordinary vehicle-field updates.
+
+The vehicle/equipment many-to-many association uses dedicated add/remove endpoints because it edits one join-table relationship independently of vehicle attributes. The service operations are idempotent: assigning an existing link or removing a missing link leaves the association in the requested state.
 
 ## B. Jackson Annotations
 
