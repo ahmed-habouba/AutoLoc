@@ -22,6 +22,9 @@ public class MaintenanceController {
 
     @GetMapping
     @Operation(summary = "Lister toutes les maintenances")
+    @ApiResponses({
+            @ApiResponse(responseCode = "200", description = "Liste des maintenances")
+    })
     public List<Maintenance> findAll() { return maintenanceService.findAll(); }
 
     @GetMapping("/{id}")

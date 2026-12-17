@@ -5,6 +5,7 @@ import lombok.RequiredArgsConstructor;
 import org.springframework.stereotype.Service;
 import tn.esprit.autoloc.domain.Employe;
 import tn.esprit.autoloc.exception.ResourceNotFoundException;
+import tn.esprit.autoloc.repository.IAgenceRepository;
 import tn.esprit.autoloc.repository.IEmployeRepository;
 
 @Service
@@ -12,6 +13,7 @@ import tn.esprit.autoloc.repository.IEmployeRepository;
 public class EmployeServiceImpl implements IEmployeService {
 
     private final IEmployeRepository employeRepository;
+    private final IAgenceRepository agenceRepository;
 
     @Override
     public Employe create(Employe employe) {
@@ -19,6 +21,10 @@ public class EmployeServiceImpl implements IEmployeService {
             throw new IllegalArgumentException("Un nouvel employé ne doit pas avoir d'identifiant");
         }
         validate(employe);
+        if (employe.getAgence() == null || employe.getAgence().getIdAgence() == null
+                || !agenceRepository.existsById(employe.getAgence().getIdAgence())) {
+            throw new IllegalArgumentException("L'agence de l'employé est invalide");
+        }
         return employeRepository.save(employe);
     }
 

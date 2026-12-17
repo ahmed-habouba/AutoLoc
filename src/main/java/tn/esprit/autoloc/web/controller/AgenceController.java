@@ -22,6 +22,9 @@ public class AgenceController {
 
     @GetMapping
     @Operation(summary = "Lister toutes les agences")
+    @ApiResponses({
+            @ApiResponse(responseCode = "200", description = "Liste des agences")
+    })
     public List<Agence> findAll() { return agenceService.findAll(); }
 
     @GetMapping("/{id}")

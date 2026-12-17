@@ -21,6 +21,9 @@ public class PaiementController {
 
     @GetMapping
     @Operation(summary = "Lister tous les paiements")
+    @ApiResponses({
+            @ApiResponse(responseCode = "200", description = "Liste des paiements")
+    })
     public List<Paiement> findAll() { return paiementService.findAll(); }
 
     @GetMapping("/{id}")

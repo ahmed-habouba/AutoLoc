@@ -22,6 +22,9 @@ public class EmployeController {
 
     @GetMapping
     @Operation(summary = "Lister tous les employés")
+    @ApiResponses({
+            @ApiResponse(responseCode = "200", description = "Liste des employés")
+    })
     public List<Employe> findAll() { return employeService.findAll(); }
 
     @GetMapping("/{id}")

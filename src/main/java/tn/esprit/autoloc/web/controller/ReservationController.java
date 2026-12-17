@@ -22,6 +22,9 @@ public class ReservationController {
 
     @GetMapping
     @Operation(summary = "Lister toutes les réservations")
+    @ApiResponses({
+            @ApiResponse(responseCode = "200", description = "Liste des réservations")
+    })
     public List<Reservation> findAll() { return reservationService.findAll(); }
 
     @GetMapping("/{id}")

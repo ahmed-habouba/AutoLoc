@@ -22,6 +22,9 @@ public class ClientController {
 
     @GetMapping
     @Operation(summary = "Lister tous les clients")
+    @ApiResponses({
+            @ApiResponse(responseCode = "200", description = "Liste des clients")
+    })
     public List<Client> findAll() { return clientService.findAll(); }
 
     @GetMapping("/{id}")

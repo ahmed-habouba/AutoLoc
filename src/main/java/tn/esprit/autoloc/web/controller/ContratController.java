@@ -22,6 +22,9 @@ public class ContratController {
 
     @GetMapping
     @Operation(summary = "Lister tous les contrats")
+    @ApiResponses({
+            @ApiResponse(responseCode = "200", description = "Liste des contrats")
+    })
     public List<Contrat> findAll() {
         return contratService.findAll();
     }

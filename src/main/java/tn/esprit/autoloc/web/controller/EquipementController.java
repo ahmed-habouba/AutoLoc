@@ -22,6 +22,9 @@ public class EquipementController {
 
     @GetMapping
     @Operation(summary = "Lister tous les équipements")
+    @ApiResponses({
+            @ApiResponse(responseCode = "200", description = "Liste des équipements")
+    })
     public List<Equipement> findAll() { return equipementService.findAll(); }
 
     @GetMapping("/{id}")
